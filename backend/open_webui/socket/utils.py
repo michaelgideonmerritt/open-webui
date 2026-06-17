@@ -96,8 +96,6 @@ class RedisDict:
 
     def set(self, mapping: dict):
         if not mapping:
-            self.redis.delete(self.name)
-            self._last_signature = None
             return
 
         # Serialize values once — reused for both the fingerprint and the write.
